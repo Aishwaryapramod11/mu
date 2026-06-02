@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternSphere | Eligibility-Based Internship Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header>
+            <div class="logo-section">
+                <span class="logo-icon">🔮</span>
+                <div class="logo-text">InternSphere</div>
+            </div>
+            
+            <nav class="nav-links">
+                <button class="nav-btn active" data-target="home-view">🏠 Home</button>
+                <button class="nav-btn" data-target="browse-view">🔍 Browse</button>
+                <button class="nav-btn" data-target="dashboard-view">📊 Dashboard</button>
+                <button class="nav-btn" data-target="recruiter-view">💼 Recruiter</button>
+            </nav>
+            
+            <div class="header-actions">
+                <!-- Country filter defaults to India, but can change -->
+                <select class="country-picker" id="global-country-picker">
+                    <option value="India">🇮🇳 India</option>
+                    <option value="United States">🇺🇸 United States</option>
+                    <option value="United Kingdom">🇬🇧 United Kingdom</option>
+                </select>
+                
+                <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Theme">☀️ Light</button>
+                
+                <!-- Quick link to Profile view -->
+                <div class="user-avatar-btn" id="header-profile-btn" title="View Profile">👤</div>
+            </div>
+        </header>
+
+        <!-- 1. HOME VIEW -->
+        <main class="view-panel active" id="home-view">
+            <section class="hero-section">
+                <span class="hero-tagline">Boost Your Career Today</span>
+                <h1 class="hero-title">Find Internships You are Eligible For.</h1>
+                <p class="hero-desc">The only internship portal that automatically matches your academic score, degree, graduation year, and skills before you apply. Save time, apply smart.</p>
+                
+                <div class="hero-search-wrapper">
+                    <div class="search-input-group">
+                        <span class="search-input-icon">🔍</span>
+                        <input type="text" class="hero-search-input" id="hero-search-input" placeholder="Search by title, company, or skills (e.g. React, Python)...">
+                    </div>
+                    <button class="hero-search-btn" id="hero-search-btn">Search Internships</button>
+                </div>
+            </section>
+
+            <!-- Metrics / Stats Section -->
+            <section class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-total-jobs">74+</div>
+                    <div class="stat-label">Total Internships</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-matching-jobs">42</div>
+                    <div class="stat-label">Matching Your Profile</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Application Match Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">₹32,500</div>
+                    <div class="stat-label">Avg. Monthly Stipend</div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section>
+                <div class="section-title-wrapper">
+                    <h2>Explore by Field</h2>
+                </div>
+                <div class="category-grid" id="home-category-grid">
+                    <!-- Loaded dynamically via app.js -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 2. BROWSE / FINDER VIEW -->
+        <main class="view-panel" id="browse-view">
+            <div class="finder-layout">
+                <!-- Sidebar Filters -->
+                <aside class="filters-sidebar">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <button class="clear-filters-btn" id="clear-filters-btn">Clear All</button>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Search</label>
+                        <input type="text" class="filter-search-input" id="sidebar-search-input" placeholder="Job title or company...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Category</label>
+                        <select class="filter-select" id="filter-category">
+                            <option value="">All Categories</option>
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Work Mode</label>
+                        <select class="filter-select" id="filter-work-mode">
+                            <option value="">All Locations</option>
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Education Required</label>
+                        <select class="filter-select" id="filter-education">
+                            <option value="">Any Education</option>
+                            <!-- Dynamically loaded -->
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Eligibility Matching</label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="filter-eligible-only">
+                            <span>Show Eligible Only</span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Listing Feed -->
+                <section>
+                    <div class="results-bar">
+                        <div class="results-count" id="results-count-text">Showing 0 internships</div>
+                        <div>
+                            <label for="sort-select" style="font-size:14px; margin-right:8px; color:var(--text-secondary)">Sort by:</label>
+                            <select class="sort-select" id="sort-select">
+                                <option value="latest">Latest Posted</option>
+                                <option value="stipend-high">Highest Stipend</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="listings-container" id="listings-container">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 3. DASHBOARD VIEW -->
+        <main class="view-panel" id="dashboard-view">
+            <div class="dashboard-grid">
+                <!-- User Profile Summary Sidebar -->
+                <aside class="dashboard-user-sidebar">
+                    <div class="sidebar-avatar" id="sidebar-avatar">👤</div>
+                    <h3 class="sidebar-username" id="sidebar-username">Student Name</h3>
+                    <p class="sidebar-degree" id="sidebar-degree">Bachelor's - Computer Science</p>
+                    
+                    <div class="sidebar-stats-box">
+                        <div class="sidebar-stat-item">
+                            <span class="sidebar-stat-val" id="sidebar-stat-applied">0</span>
+                            <span class="sidebar-stat-label">Applied</span>
+                        </div>
+                        <div class="sidebar-stat-item">
+                            <span class="sidebar-stat-val" id="sidebar-stat-eligible-pct">100%</span>
+                            <span class="sidebar-stat-label">Eligible</span>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top:20px;">
+                        <button class="nav-btn" data-target="profile-view" style="width:100%; justify-content:center; border: 1px solid var(--border-color)">⚙️ Edit Profile</button>
+                    </div>
+                </aside>
+
+                <!-- Main Tracked Applications Board -->
+                <section class="dashboard-main">
+                    <h2>Tracked Applications</h2>
+                    <div class="applications-board" id="applications-board">
+                        <!-- Loaded dynamically via app.js -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 4. PROFILE VIEW -->
+        <main class="view-panel" id="profile-view">
+            <div class="form-card">
+                <h2 class="form-title">Your Academic Profile</h2>
+                <p class="form-subtitle">Update your profile info. The system uses this details to automatically precheck eligibility scores for each listing.</p>
+                
+                <form id="profile-form">
+                    <div class="form-grid">
+                        <div class="form-group-full">
+                            <label class="form-label" for="profile-name">Full Name</label>
+                            <input type="text" class="form-input" id="profile-name" required placeholder="e.g. Aishwarya R">
+                        </div>
+                        
+                        <div>
+                            <label class="form-label" for="profile-degree">Degree Level</label>
+                            <select class="form-select-custom" id="profile-degree">
+                                <option value="Bachelor's">Bachelor's Degree (BTech/BSc/BCA/BCom)</option>
+                                <option value="Master's">Master's Degree (MTech/MSc/MCA/MBA)</option>
+                                <option value="Any">Other / Diplomas</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="form-label" for="profile-gpa">GPA / CGPA (Or Percentage)</label>
+                            <input type="number" class="form-input" id="profile-gpa" min="1" max="100" step="0.01" required placeholder="e.g. 8.2 or 82%">
+                            <span style="font-size:11px; color:var(--text-muted)">Use a 10-point scale or 100% percentage scale.</span>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="profile-grad-year">Graduation Year</label>
+                            <select class="form-select-custom" id="profile-grad-year">
+                                <option value="2025">2025 (Graduated / Final Year)</option>
+                                <option value="2026">2026 (Pre-final Year)</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="form-label" for="profile-email">Email Address</label>
+                            <input type="email" class="form-input" id="profile-email" required placeholder="name@college.edu">
+                        </div>
+
+                        <div class="form-group-full">
+                            <label class="form-label">Key Skills (Press Enter to add)</label>
+                            <div class="tags-input-container" id="profile-skills-container">
+                                <!-- Loaded dynamically via app.js -->
+                                <input type="text" class="tag-input" id="profile-skills-input" placeholder="e.g., Python, JavaScript, CSS...">
+                            </div>
+                        </div>
+
+                        <div class="form-group-full">
+                            <label class="form-label">Resume CV</label>
+                            <div class="file-upload-zone" id="resume-upload-zone">
+                                <div class="file-upload-icon">📄</div>
+                                <div class="file-upload-text" id="resume-file-name">Drag and drop your Resume here, or browse</div>
+                                <div class="file-upload-subtext">Supports PDF, DOCX up to 5MB</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="form-submit-btn">Save Profile Credentials</button>
+                </form>
+            </div>
+        </main>
+
+        <!-- 5. RECRUITER / POST INTERNSHIP VIEW -->
+        <main class="view-panel" id="recruiter-view">
+            <div class="form-card">
+                <h2 class="form-title">Post a New Internship</h2>
+                <p class="form-subtitle">Create a vacancy, input details, and specify strict criteria. Only students matching criteria will be marked eligible.</p>
+                
+                <form id="recruiter-post-form">
+                    <div class="form-grid">
+                        <div>
+                            <label class="form-label" for="post-title">Internship Title</label>
+                            <input type="text" class="form-input" id="post-title" required placeholder="e.g. Django Backend Intern">
+                        </div>
+                        
+                        <div>
+                            <label class="form-label" for="post-company">Company Name</label>
+                            <input type="text" class="form-input" id="post-company" required placeholder="e.g. Google India">
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-category">Category</label>
+                            <select class="form-select-custom" id="post-category">
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-mode">Work Mode</label>
+                            <select class="form-select-custom" id="post-mode">
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-city">City / Region</label>
+                            <input type="text" class="form-input" id="post-city" required placeholder="e.g. Bangalore">
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-country">Country</label>
+                            <select class="form-select-custom" id="post-country">
+                                <!-- Loaded dynamically -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-duration">Duration</label>
+                            <input type="text" class="form-input" id="post-duration" required placeholder="e.g. 6 Months">
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-stipend">Stipend Details</label>
+                            <input type="text" class="form-input" id="post-stipend" required placeholder="e.g. ₹25,000 / month">
+                        </div>
+
+                        <div class="form-group-full">
+                            <label class="form-label" for="post-desc">Role Description</label>
+                            <textarea class="form-textarea" id="post-desc" required placeholder="Describe the day-to-day work, core challenges, and benefits..."></textarea>
+                        </div>
+
+                        <div class="form-group-full">
+                            <label class="form-label" for="post-responsibilities">Responsibilities (One per line)</label>
+                            <textarea class="form-textarea" id="post-responsibilities" required placeholder="Enter key duties, line by line..."></textarea>
+                        </div>
+
+                        <!-- Eligibility Section -->
+                        <div class="form-group-full" style="border-top: 1px solid var(--border-color); margin-top:20px; padding-top:20px;">
+                            <h3 style="margin-bottom:12px;">Specify Eligibility Filters</h3>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-elig-edu">Education Required</label>
+                            <select class="form-select-custom" id="post-elig-edu">
+                                <option value="Any">Any Degrees</option>
+                                <option value="Bachelor's">Bachelor's Degree (BTech/BSc etc)</option>
+                                <option value="Master's">Master's Degree (MTech/MCA etc)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="post-elig-gpa">Min GPA Requirement (10-point scale / Percentage)</label>
+                            <input type="number" class="form-input" id="post-elig-gpa" min="0" max="100" step="0.1" required placeholder="e.g. 7.0">
+                        </div>
+
+                        <div class="form-group-full">
+                            <label class="form-label" for="post-elig-skills">Skills Required (Comma separated)</label>
+                            <input type="text" class="form-input" id="post-elig-skills" required placeholder="e.g. Python, SQL, Git">
+                        </div>
+
+                        <div class="form-group-full">
+                            <label class="form-label">Eligible Graduation Years</label>
+                            <div style="display:flex; gap:16px;">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="post-elig-years" value="2025" checked>
+                                    <span>2025</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="post-elig-years" value="2026" checked>
+                                    <span>2026</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="post-elig-years" value="2027">
+                                    <span>2027</span>
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="post-elig-years" value="2028">
+                                    <span>2028</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="form-submit-btn">Publish Internship Opening</button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Dynamic Detailed Sliding Drawer Modal -->
+        <div class="drawer-overlay" id="drawer-overlay"></div>
+        <div class="detail-drawer" id="detail-drawer">
+            <div class="drawer-header">
+                <h3>Internship Profile Details</h3>
+                <button class="close-drawer-btn" id="close-drawer-btn">✕</button>
+            </div>
+            
+            <div class="drawer-body" id="drawer-body-content">
+                <!-- Loaded dynamically on card click in app.js -->
+            </div>
+            
+            <div class="drawer-actions-sticky" id="drawer-actions-container">
+                <!-- Loaded dynamically on card click in app.js -->
+            </div>
+        </div>
+
+        <!-- Global Toast Container -->
+        <div class="toast-notification" id="toast-notification">
+            <span class="toast-icon" id="toast-icon">✨</span>
+            <span class="toast-msg" id="toast-msg">Action performed successfully!</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="mockData.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
